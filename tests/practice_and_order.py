@@ -41,11 +41,13 @@ with sync_playwright() as p:
     pg.goto(URL)
     pg.wait_for_selector("#v-home:not([hidden])")
 
-    # 0) Home starts one deck at a time, never a mix
-    check(f"Home button names one deck ({pg.inner_text('#start-all')})", pg.inner_text("#start-all") == "Start: Japanese")
+    # 0) The user picks the deck: no big button choosing for them, a Start on each deck with cards for today
+    check("no big Start button picking a deck", not pg.is_visible("#start-all"))
+    starts = pg.locator("#deck-list .pill.go").all_inner_texts()
+    check(f"each deck with cards for today has its own Start ({starts})", starts == ["Start", "Start"])
 
     # 1) The session does not follow the order the cards were added
-    pg.click("#start-all")
+    pg.click("[data-deck] >> text=Japanese")
     pg.wait_for_selector("#v-study:not([hidden])")
     seen = []
     for _ in range(len(WORDS)):
@@ -61,10 +63,12 @@ with sync_playwright() as p:
           pg.inner_text("#done-title") == "Deck done." and pg.locator("#done button:visible").count() == 2)
     pg.click("#done-home")
     pg.wait_for_selector("#v-home:not([hidden])")
-    check(f"Home now offers the deck still pending ({pg.inner_text('#start-all')})", pg.inner_text("#start-all") == "Start: Spanish")
+    rows = pg.locator("#deck-list [data-deck]").all_inner_texts()
+    check(f"Japanese now says done, Spanish still offers Start ({rows})",
+          rows[0].endswith("done") and rows[1].endswith("Start"))
 
     # 2) Free practice: unlimited, and it leaves the schedule alone
-    pg.click("#start-all")  # finish the other deck too, so Home is "all caught up"
+    pg.click("[data-deck] >> text=Spanish")  # finish the other deck too, so Home is "all caught up"
     pg.wait_for_selector("#flash:not([hidden])")
     check("that session shows only its own deck", pg.inner_text("#front") == "hola")
     answer(pg, "2")

@@ -34,7 +34,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.add_init_script(SEED)
     pg.goto(URL)
-    pg.click("#start-all")
+    pg.click("#deck-list [data-deck]")
     pg.wait_for_selector("#v-study:not([hidden])")
     pg.wait_for_timeout(400)
 
@@ -84,7 +84,7 @@ with sync_playwright() as p:
     pg2.on("pageerror", lambda e: errors.append(str(e)))
     pg2.add_init_script(SEED)
     pg2.goto(URL)
-    pg2.click("#start-all")
+    pg2.click("#deck-list [data-deck]")
     pg2.wait_for_selector("#v-study:not([hidden])")
     pg2.click("#front")
     check("reduced motion: answer shows at once, no turn", pg2.is_visible("#grade") and pg2.evaluate(RUNNING) == 0)

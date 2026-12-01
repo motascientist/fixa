@@ -100,7 +100,8 @@ with sync_playwright() as p:
     pg.screenshot(path=str(SHOTS / "3-home.png"))
 
     # Study
-    pg.click("#start-all")
+    check("Home does not pick a deck for you: no big Start button", not pg.is_visible("#start-all"))
+    pg.click("#deck-list [data-deck]")
     pg.wait_for_selector("#v-study:not([hidden])")
     check("tab bar hides while studying", not pg.is_visible("#tabbar"))
     check("new card is marked", pg.is_visible("#flash-new"))

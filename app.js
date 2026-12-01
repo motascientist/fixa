@@ -223,6 +223,7 @@ function renderHome() {
   $('#today-n').textContent = n;
   $('#today-unit').textContent = tn('cardUnit', n);
   const btn = $('#start-all');
+  btn.hidden = false;
   // With no cards there is no number or chart to show: the screen only offers the next step.
   $('.hero').classList.toggle('empty', !db.cards.length);
   $('#sec-decks').hidden = $('#deck-list').hidden = !db.decks.length;
@@ -247,11 +248,9 @@ function renderHome() {
     const min = Math.max(1, Math.round((n * SECONDS_PER_CARD) / 60));
     $('#today-sub').textContent = [due && t('toReview', { n: due }), news && tn('newCards', news), t('aboutMinutes', { n: min })]
       .filter(Boolean).join(' · ');
-    // One deck at a time, so contents never mix (English and Japanese in the same session confused the user).
-    const next = nextDeckWithWork();
-    btn.textContent = t('startDeck', { name: next.name });
-    btn.disabled = false;
-    btn.onclick = () => startSession(next.id);
+    // One deck at a time, and the user picks which: each deck row below has its own Start.
+    // No big button here, so the app never chooses a deck on the user's behalf.
+    btn.hidden = true;
   }
 
   const s = streakDays();
@@ -263,12 +262,12 @@ function renderHome() {
     const c = counts(d.id);
     return `<li class="deck">
       <button class="row" data-deck="${d.id}">
-        <span><b>${esc(d.name)}</b><small>${tn('cards', c.total)}</small></span>
-        <span class="pills">${
-          !c.total ? `<span class="pill zero">${t('pillEmpty')}</span>`
+        <span class="deck-text"><b>${esc(d.name)}</b><small>${
+          [tn('cards', c.total), c.due && t('toReview', { n: c.due }), c.news && tn('newCards', c.news)].filter(Boolean).join(' · ')
+        }</small></span>
+        ${!c.total ? `<span class="pill zero">${t('pillEmpty')}</span>`
           : !c.due && !c.news ? `<span class="pill zero">${t('pillDone')}</span>`
-          : (c.due ? `<span class="pill due">${t('pillDue', { n: c.due })}</span>` : '') + (c.news ? `<span class="pill new">${tn('newCards', c.news)}</span>` : '')
-        }</span>
+          : `<span class="pill go">${t('start')}</span>`}
       </button>
       <button class="icon-btn" data-edit-deck="${d.id}" aria-label="${esc(t('editDeck', { name: d.name }))}">
         <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>

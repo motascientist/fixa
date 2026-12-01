@@ -15,7 +15,8 @@ Available in **English** and **Portuguese**.
 - **Schedules every card with FSRS-6**, an open spaced repetition algorithm. For each card it tracks *stability*
   (days until your chance of recall drops to 90%) and *difficulty*, and updates both after every answer. A card you
   always remember comes back after 2, 11, 46 and 163 days; forget it and it drops back to 3 days and rebuilds.
-- **One deck at a time**: a session never mixes decks, so English and Japanese stay apart.
+- **One deck at a time, your pick**: each deck on Home has its own Start, and a session never mixes decks, so English
+  and Japanese stay apart.
 - **Shuffled sessions**: cards never come in the order you added them, so you can't guess a card from its neighbours.
 - **Free practice**: when you want more, review a deck as many times as you like. Practice never touches the schedule,
   so the numbers on Home keep measuring real progress.

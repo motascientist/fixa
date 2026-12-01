@@ -113,6 +113,7 @@ hr { border: 0; border-top: 1px dashed var(--line); margin: 20px 0; }
 .hero .big { margin: 0; font-family: var(--serif); font-size: 3.4rem; line-height: 1.05; }
 .hero .unit { font-size: 1.3rem; color: var(--muted); font-family: var(--sans); }
 .hero .muted { margin: 6px 0 18px; }
+.hero:has(#start-all[hidden]) .muted { margin-bottom: 0; } /* no button below: no gap for it */
 .section-title { display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 10px; }
 
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -128,6 +129,10 @@ hr { border: 0; border-top: 1px dashed var(--line); margin: 20px 0; }
 .pill.due { background: var(--accent-soft); color: var(--accent); }
 .pill.new { background: var(--easy-soft); color: var(--easy); }
 .pill.zero { background: transparent; color: var(--muted); font-weight: 500; }
+/* The Start chip on each deck row: the only way to start a session, so it looks like a button. */
+.pill.go { flex: none; background: var(--accent); color: var(--accent-ink); padding: 7px 14px; font-size: .85rem; }
+.deck .row:active .pill.go { filter: brightness(.92); }
+.deck-text { min-width: 0; }
 .empty { padding: 18px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; }
 
 .forecast { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; padding: 16px 14px 12px; }
