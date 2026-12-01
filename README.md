@@ -15,6 +15,7 @@ Available in **English** and **Portuguese**.
 - **Schedules every card with FSRS-6**, an open spaced repetition algorithm. For each card it tracks *stability*
   (days until your chance of recall drops to 90%) and *difficulty*, and updates both after every answer. A card you
   always remember comes back after 2, 11, 46 and 163 days; forget it and it drops back to 3 days and rebuilds.
+- **One deck at a time**: a session never mixes decks, so English and Japanese stay apart.
 - **Shuffled sessions**: cards never come in the order you added them, so you can't guess a card from its neighbours.
 - **Free practice**: when you want more, review a deck as many times as you like. Practice never touches the schedule,
   so the numbers on Home keep measuring real progress.
@@ -58,7 +59,7 @@ The APK has no internet permission — your cards stay on the phone. The only pe
 | `node tests/kana.test.js` | the romaji → kana converter |
 | `python tests/flow.py` | the whole app in a headless Chrome: language, decks, pasting, studying, undo, media, backup |
 | `python tests/language_and_upgrade.py` | the language picker, live switching, and upgrading data saved by v0.1.0 |
-| `python tests/practice_and_order.py` | shuffled sessions, free practice leaving the schedule untouched, and the reading line |
+| `python tests/practice_and_order.py` | one deck per session, shuffled order, free practice leaving the schedule untouched, the reading line and a Cards tab that fits the phone |
 | `python tests/animation.py` | the animations, with and without "reduce motion" |
 | `python tests/android_bridge.py` | the web app's side of the Android bridge, simulated |
 

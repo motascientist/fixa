@@ -242,14 +242,16 @@ function renderHome() {
     $('#today-sub').textContent = t('allCaughtUp') + '. ' + nextUpText();
     btn.textContent = t('freePractice');
     btn.disabled = false;
-    btn.onclick = () => startPractice(null);
+    btn.onclick = () => go('practice'); // practice also stays inside one deck: the user picks which
   } else {
     const min = Math.max(1, Math.round((n * SECONDS_PER_CARD) / 60));
     $('#today-sub').textContent = [due && t('toReview', { n: due }), news && tn('newCards', news), t('aboutMinutes', { n: min })]
       .filter(Boolean).join(' · ');
-    btn.textContent = t('start');
+    // One deck at a time, so contents never mix (English and Japanese in the same session confused the user).
+    const next = nextDeckWithWork();
+    btn.textContent = t('startDeck', { name: next.name });
     btn.disabled = false;
-    btn.onclick = () => startSession(null);
+    btn.onclick = () => startSession(next.id);
   }
 
   const s = streakDays();
@@ -274,6 +276,11 @@ function renderHome() {
   }).join('');
 
   renderForecast();
+}
+
+// First deck (in list order) that still has cards for today, skipping the one just finished.
+function nextDeckWithWork(exceptId) {
+  return db.decks.find(d => d.id !== exceptId && (c => c.due + c.news > 0)(counts(d.id))) || null;
 }
 
 function renderForecast() {
@@ -301,8 +308,8 @@ function renderPractice() {
   }
   const row = (id, name, n) => `<li class="deck"><button class="row" data-practice="${id}">
       <span><b>${esc(name)}</b><small>${tn('cards', n)}</small></span></button></li>`;
-  $('#practice-list').innerHTML = (withCards.length > 1 ? row('', t('practiceAllDecks'), db.cards.length) : '')
-    + withCards.map(x => row(x.d.id, x.d.name, x.n)).join('');
+  // No "all decks" row: contents do not mix, in practice either.
+  $('#practice-list').innerHTML = withCards.map(x => row(x.d.id, x.d.name, x.n)).join('');
 }
 $('#practice-list').addEventListener('click', e => {
   const b = e.target.closest('[data-practice]');
@@ -675,7 +682,12 @@ function finishSession() {
   $('#done').hidden = false;
   $('#progress').style.width = '100%';
   $('#left').textContent = '';
-  $('#done-sub').textContent = t('doneSub', { cards: tn('cards', session.done), next: nextUpText() });
+  // Other decks still waiting: this deck is done, not the day. No "next deck" push: the user picks on Home.
+  const othersLeft = session.mode === 'review' && session.deckId && nextDeckWithWork(session.deckId);
+  $('#done-title').textContent = othersLeft ? t('deckDoneTitle') : t('doneTitle');
+  $('#done-sub').textContent = othersLeft
+    ? t('deckDoneSub', { cards: tn('cards', session.done) })
+    : t('doneSub', { cards: tn('cards', session.done), next: nextUpText() });
   $('#undo').hidden = true;
   animate($('#done'), [{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
     { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });

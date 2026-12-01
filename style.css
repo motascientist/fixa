@@ -185,14 +185,18 @@ input[type=range] { padding: 0; accent-color: var(--accent); background: none; b
 .prose p { margin: 0; }
 #v-settings .card { margin-bottom: 12px; }
 
+/* Grid and flex children default to min-width:auto, so one long unbroken line (nowrap) widened the whole
+   page on phones and the Cards tab panned sideways. min-width:0 lets the ellipsis do its job. */
+.list > li, .filters > * { min-width: 0; }
 .filters { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+.card-item .front-line span:first-child { min-width: 0; }
 .card-item {
   display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
 }
 .card-item .front-line { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
 .card-item .front-line span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.card-item .back-line { color: var(--muted); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-item .back-line { display: block; color: var(--muted); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tag { flex: none; font-size: .75rem; font-weight: 600; color: var(--muted); }
 .tag.new { color: var(--easy); }
 .tag.due { color: var(--again); }

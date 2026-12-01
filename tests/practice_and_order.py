@@ -21,7 +21,7 @@ DATA = {
     "decks": [{"id": "jp", "name": "Japanese"}, {"id": "es", "name": "Spanish"}],
     "cards": [{"id": f"c{i}", "deckId": "jp", "front": w, "back": f"meaning {i}", "created": i + 1, "state": "new"}
               for i, w in enumerate(WORDS)]
-             + [{"id": "s1", "deckId": "es", "front": "hola", "back": "hello", "created": 100, "state": "new"}],
+             + [{"id": "s1", "deckId": "es", "front": "hola", "back": "hello, good morning, how are you doing today my dear friend", "created": 100, "state": "new"}],
     "days": {}, "settings": {"newPerDay": 30, "retention": 0.9, "lang": "en"},
 }
 SEED = f"if (!localStorage.getItem('fixa.v1')) localStorage.setItem('fixa.v1', {json.dumps(json.dumps(DATA))});"
@@ -41,8 +41,11 @@ with sync_playwright() as p:
     pg.goto(URL)
     pg.wait_for_selector("#v-home:not([hidden])")
 
+    # 0) Home starts one deck at a time, never a mix
+    check(f"Home button names one deck ({pg.inner_text('#start-all')})", pg.inner_text("#start-all") == "Start: Japanese")
+
     # 1) The session does not follow the order the cards were added
-    pg.click("[data-deck] >> text=Japanese")
+    pg.click("#start-all")
     pg.wait_for_selector("#v-study:not([hidden])")
     seen = []
     for _ in range(len(WORDS)):
@@ -53,23 +56,30 @@ with sync_playwright() as p:
     check(f"order differs from the order they were added (first five: {seen[:5]})", seen != WORDS)
     in_place = sum(1 for a, b in zip(seen, WORDS) if a == b)
     check(f"barely any card in its original position ({in_place} of 20)", in_place <= 6)
+    check("only Japanese cards in the Japanese session", "hola" not in seen)
+    check("end screen: this deck is done, no push to another deck",
+          pg.inner_text("#done-title") == "Deck done." and pg.locator("#done button:visible").count() == 2)
     pg.click("#done-home")
     pg.wait_for_selector("#v-home:not([hidden])")
+    check(f"Home now offers the deck still pending ({pg.inner_text('#start-all')})", pg.inner_text("#start-all") == "Start: Spanish")
 
     # 2) Free practice: unlimited, and it leaves the schedule alone
-    pg.click("[data-deck] >> text=Spanish")  # finish the other deck too, so Home is "all caught up"
-    pg.wait_for_selector("#v-study:not([hidden])")
+    pg.click("#start-all")  # finish the other deck too, so Home is "all caught up"
+    pg.wait_for_selector("#flash:not([hidden])")
+    check("that session shows only its own deck", pg.inner_text("#front") == "hola")
     answer(pg, "2")
+    pg.wait_for_selector("#done:not([hidden])")
+    check("last deck: back to the normal 'Done for today'", pg.inner_text("#done-title") == "Done for today.")
     pg.click("#done-home")
     pg.wait_for_selector("#v-home:not([hidden])")
     check("when all caught up, Home offers free practice", pg.inner_text("#start-all") == "Free practice" and pg.is_enabled("#start-all"))
     before = pg.evaluate("JSON.stringify({ cards: db.cards, days: db.days })")
     streak_before = pg.inner_text("#streak")
 
-    pg.click("a[data-tab=practice]")
+    pg.click("#start-all")  # free practice from Home opens the deck picker: practice stays inside one deck
     pg.wait_for_selector("#v-practice:not([hidden])")
     rows = pg.locator("#practice-list [data-practice]").all_inner_texts()
-    check(f"Practice tab lists all decks plus 'All decks' ({len(rows)} rows)", len(rows) == 3 and rows[0].startswith("All decks"))
+    check(f"Practice tab lists one row per deck, no mixed 'All decks' ({len(rows)} rows)", len(rows) == 2 and not any(r.startswith("All decks") for r in rows))
     pg.screenshot(path=str(SHOTS / "practice-tab.png"))
     pg.click("[data-practice='jp']")
     pg.wait_for_selector("#v-study:not([hidden])")
@@ -125,7 +135,7 @@ with sync_playwright() as p:
 
     pg.click("a[data-tab=home]")
     pg.wait_for_selector("#v-home:not([hidden])")
-    pg.evaluate("startPractice(null)")
+    pg.evaluate("startPractice('jp')")
     pg.wait_for_selector("#v-study:not([hidden])")
     for _ in range(30):
         if pg.inner_text("#front") == "tomodachi":
@@ -141,6 +151,12 @@ with sync_playwright() as p:
     pg.click("#card-dialog button[value=ok]")
     pg.wait_for_function("!document.querySelector('#card-dialog').open")
     check("editing the small line saves it", pg.inner_text("#front-sub") == "ともだち!")
+
+    # 4) Cards tab fits the phone: a long line ends in "…" instead of widening the page (it panned sideways)
+    pg.evaluate("go('cards')")
+    pg.wait_for_selector("#v-cards:not([hidden])")
+    width = pg.evaluate("document.documentElement.scrollWidth")
+    check(f"Cards tab is as wide as the phone ({width}px of 390)", width <= 390)
     browser.close()
 
 srv.shutdown()
