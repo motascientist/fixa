@@ -1,0 +1,34 @@
+# Fixa sample deck — katakana, loanword sounds and the long vowel mark. Both directions, 30 cards.
+# Import: Cards > open a deck > Add cards > Paste many at once > Open file (or paste this text) > Add all.
+# Katakana -> romaji: read the character, say or write the romaji.
+ファ | fa
+フィ | fi
+フェ | fe
+フォ | fo
+ティ | ti
+ディ | di
+トゥ | tu
+ドゥ | du
+ウィ | wi
+ウェ | we
+ヴ | vu
+シェ | she
+ジェ | je
+チェ | che
+ー | long vowel mark |  | makes the vowel before it long: コーヒー = koohii
+# Romaji -> katakana: write the character by hand, then check.
+fa | ファ
+fi | フィ
+fe | フェ
+fo | フォ
+ti | ティ
+di | ディ
+tu | トゥ
+du | ドゥ
+wi | ウィ
+we | ウェ
+vu | ヴ
+she | シェ
+je | ジェ
+che | チェ
+long vowel mark | ー

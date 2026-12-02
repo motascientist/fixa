@@ -1,5 +1,5 @@
-# Fixa sample deck: hiragana rows a, ka, sa, ta, na (25 characters), in both directions.
-# Import: Cards > open a deck > Add cards > Paste many at once > Open file.
+# Fixa sample deck — hiragana, rows a, ka, sa, ta, na. Both directions, 50 cards.
+# Import: Cards > open a deck > Add cards > Paste many at once > Open file (or paste this text) > Add all.
 # Hiragana -> romaji: read the character, say or write the romaji.
 あ | a
 い | i

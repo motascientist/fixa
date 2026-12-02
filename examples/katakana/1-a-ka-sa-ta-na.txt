@@ -1,0 +1,54 @@
+# Fixa sample deck — katakana, rows a, ka, sa, ta, na. Both directions, 50 cards.
+# Import: Cards > open a deck > Add cards > Paste many at once > Open file (or paste this text) > Add all.
+# Katakana -> romaji: read the character, say or write the romaji.
+ア | a
+イ | i
+ウ | u
+エ | e
+オ | o
+カ | ka
+キ | ki
+ク | ku
+ケ | ke
+コ | ko
+サ | sa
+シ | shi
+ス | su
+セ | se
+ソ | so
+タ | ta
+チ | chi
+ツ | tsu
+テ | te
+ト | to
+ナ | na
+ニ | ni
+ヌ | nu
+ネ | ne
+ノ | no
+# Romaji -> katakana: write the character by hand, then check.
+a | ア
+i | イ
+u | ウ
+e | エ
+o | オ
+ka | カ
+ki | キ
+ku | ク
+ke | ケ
+ko | コ
+sa | サ
+shi | シ
+su | ス
+se | セ
+so | ソ
+ta | タ
+chi | チ
+tsu | ツ
+te | テ
+to | ト
+na | ナ
+ni | ニ
+nu | ヌ
+ne | ネ
+no | ノ

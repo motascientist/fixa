@@ -1,0 +1,54 @@
+# Fixa sample deck — hiragana, voiced rows ga, za, da, ba, pa. Both directions, 50 cards.
+# Import: Cards > open a deck > Add cards > Paste many at once > Open file (or paste this text) > Add all.
+# Hiragana -> romaji: read the character, say or write the romaji.
+が | ga
+ぎ | gi
+ぐ | gu
+げ | ge
+ご | go
+ざ | za
+じ | ji
+ず | zu
+ぜ | ze
+ぞ | zo
+だ | da
+ぢ | ji |  | da row, rare
+づ | zu |  | da row, rare
+で | de
+ど | do
+ば | ba
+び | bi
+ぶ | bu
+べ | be
+ぼ | bo
+ぱ | pa
+ぴ | pi
+ぷ | pu
+ぺ | pe
+ぽ | po
+# Romaji -> hiragana: write the character by hand, then check.
+ga | が
+gi | ぎ
+gu | ぐ
+ge | げ
+go | ご
+za | ざ
+ji | じ
+zu | ず
+ze | ぜ
+zo | ぞ
+da | だ
+ji | ぢ | da row
+zu | づ | da row
+de | で
+do | ど
+ba | ば
+bi | び
+bu | ぶ
+be | べ
+bo | ぼ
+pa | ぱ
+pi | ぴ
+pu | ぷ
+pe | ぺ
+po | ぽ

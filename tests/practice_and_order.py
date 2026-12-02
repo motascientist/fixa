@@ -174,7 +174,7 @@ with sync_playwright() as p:
     pg.click("#cards-add")
     pg.wait_for_selector("#add-form:not([hidden])")
     pg.evaluate("document.querySelector('#bulk').open = true")  # it stays open from the paste test above
-    pg.set_input_files("#bulk-file", str(ROOT / "examples" / "hiragana-a-ka-sa-ta-na.txt"))
+    pg.set_input_files("#bulk-file", str(ROOT / "examples" / "hiragana" / "1-a-ka-sa-ta-na.txt"))
     pg.wait_for_function("document.querySelector('#bulk-text').value.length > 0")
     pg.click("#bulk-add")
     pg.wait_for_function("db.cards.filter(c => deckById(c.deckId).name === 'Hiragana').length === 50")

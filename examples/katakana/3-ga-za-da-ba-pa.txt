@@ -1,0 +1,54 @@
+# Fixa sample deck — katakana, voiced rows ga, za, da, ba, pa. Both directions, 50 cards.
+# Import: Cards > open a deck > Add cards > Paste many at once > Open file (or paste this text) > Add all.
+# Katakana -> romaji: read the character, say or write the romaji.
+ガ | ga
+ギ | gi
+グ | gu
+ゲ | ge
+ゴ | go
+ザ | za
+ジ | ji
+ズ | zu
+ゼ | ze
+ゾ | zo
+ダ | da
+ヂ | ji |  | da row, rare
+ヅ | zu |  | da row, rare
+デ | de
+ド | do
+バ | ba
+ビ | bi
+ブ | bu
+ベ | be
+ボ | bo
+パ | pa
+ピ | pi
+プ | pu
+ペ | pe
+ポ | po
+# Romaji -> katakana: write the character by hand, then check.
+ga | ガ
+gi | ギ
+gu | グ
+ge | ゲ
+go | ゴ
+za | ザ
+ji | ジ
+zu | ズ
+ze | ゼ
+zo | ゾ
+da | ダ
+ji | ヂ | da row
+zu | ヅ | da row
+de | デ
+do | ド
+ba | バ
+bi | ビ
+bu | ブ
+be | ベ
+bo | ボ
+pa | パ
+pi | ピ
+pu | プ
+pe | ペ
+po | ポ

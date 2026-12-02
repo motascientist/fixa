@@ -1,0 +1,46 @@
+# Fixa sample deck — hiragana, rows ha, ma, ya, ra, wa and n. Both directions, 42 cards.
+# Import: Cards > open a deck > Add cards > Paste many at once > Open file (or paste this text) > Add all.
+# Hiragana -> romaji: read the character, say or write the romaji.
+は | ha
+ひ | hi
+ふ | fu
+へ | he
+ほ | ho
+ま | ma
+み | mi
+む | mu
+め | me
+も | mo
+や | ya
+ゆ | yu
+よ | yo
+ら | ra
+り | ri
+る | ru
+れ | re
+ろ | ro
+わ | wa
+を | wo |  | sounds like o
+ん | n
+# Romaji -> hiragana: write the character by hand, then check.
+ha | は
+hi | ひ
+fu | ふ
+he | へ
+ho | ほ
+ma | ま
+mi | み
+mu | む
+me | め
+mo | も
+ya | や
+yu | ゆ
+yo | よ
+ra | ら
+ri | り
+ru | る
+re | れ
+ro | ろ
+wa | わ
+wo | を
+n | ん

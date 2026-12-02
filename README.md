@@ -33,12 +33,12 @@ Available in **English** and **Portuguese**.
 - **Paste many** cards at once (`front | back`, plus optional small lines, or tab-separated text), or open a text file.
 - **Backup** to a file, media included. Light and dark mode.
 
-## Sample deck
+## Sample decks
 
-The app starts empty: you write your own cards. To try it with real content, download
-[`examples/hiragana-a-ka-sa-ta-na.txt`](examples/hiragana-a-ka-sa-ta-na.txt) — the hiragana rows a, ka, sa, ta and na
-in both directions (あ → a and a → あ, 50 cards) — then in the app: **Cards → New deck → Add cards → Paste many at
-once → Open file → Add all**.
+The app starts empty: you write your own cards. To try it with real content — or to learn to read Japanese —
+[`examples/`](examples/) has the whole hiragana and katakana in small steps (rows a–na, ha–n, voiced, combinations,
+loanword sounds), each character in both directions (あ → a and a → あ). Import a file with **Cards → open a deck →
+Add cards → Paste many at once → Open file → Add all**.
 
 ## Install on Android
 
@@ -68,7 +68,8 @@ The APK has no internet permission — your cards stay on the phone. The only pe
 | `node tests/kana.test.js` | the romaji → kana converter |
 | `python tests/flow.py` | the whole app in a headless Chrome: language, decks, pasting, studying, undo, media, backup |
 | `python tests/language_and_upgrade.py` | the language picker, live switching, and upgrading data saved by v0.1.0 |
-| `python tests/practice_and_order.py` | one deck per session, shuffled order, free practice leaving the schedule untouched, the reading line, a Cards tab that fits the phone, and the sample deck importing as 50 cards |
+| `python tests/practice_and_order.py` | one deck per session, shuffled order, free practice leaving the schedule untouched, the reading line, a Cards tab that fits the phone, and a sample deck importing as 50 cards |
+| `node tests/examples.test.js` | every sample deck: lines import, each card has its reverse, romaji matches the converter, no question with two answers |
 | `python tests/animation.py` | the animations, with and without "reduce motion" |
 | `python tests/android_bridge.py` | the web app's side of the Android bridge, simulated |
 
