@@ -169,18 +169,20 @@ function go(v) {
   else route();
 }
 function route() {
-  let v = location.hash.slice(1) || 'home';
+  const [first, param] = (location.hash.slice(1) || 'home').split('/');
+  let v = first;
   if (!VIEWS.includes(v)) v = 'home';
   if (v === 'study' && !session) v = 'home';
   VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === v));
+  const tab = v === 'add' ? 'cards' : v; // adding happens inside Cards: no tab of its own
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   document.body.classList.toggle('studying', v === 'study');
   document.body.classList.toggle('practicing', v === 'study' && !!session && session.mode === 'practice');
   if (v !== 'study') {
     session = null;
     releaseStudyMedia();
   }
-  ({ home: renderHome, practice: renderPractice, add: renderAdd, cards: renderCards, settings: renderSettings, study: () => {} })[v]();
+  ({ home: renderHome, practice: renderPractice, add: renderAdd, cards: renderCards, settings: renderSettings, study: () => {} })[v](param && decodeURIComponent(param));
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
@@ -345,9 +347,11 @@ $('#deck-form').addEventListener('submit', e => {
     const deck = { id: uid(), name };
     db.decks.push(deck);
     db.settings.lastDeck = deck.id; // the next card goes straight into it
+    save();
+    if (location.hash === '#cards') return go('cards/' + deck.id); // created from the Cards list: open it
   }
   save();
-  route(); // redraw whichever screen is open (Home or Add)
+  route(); // redraw whichever screen is open (Home, Cards or Add)
 });
 $('#deck-delete').addEventListener('click', e => {
   const n = db.cards.filter(c => c.deckId === editingDeck).length;
@@ -358,7 +362,7 @@ $('#deck-delete').addEventListener('click', e => {
     if (db.settings.lastDeck === editingDeck) db.settings.lastDeck = null;
     save();
     $('#deck-dialog').close();
-    renderHome();
+    route(); // a deck page whose deck is gone falls back to the deck list
     toast(t('deckDeleted'));
   });
 });
@@ -733,16 +737,26 @@ function fillDeckSelect(select, current) {
 let addDraft = newDraft();
 const addPickers = $$('#add-form .media').map(box => mountMediaPicker(box, box.dataset.face, () => addDraft));
 
-function renderAdd() {
+function renderAdd(deckId) {
   const noDeck = !db.decks.length;
   $('#add-no-deck').hidden = !noDeck;
   $('#add-form').hidden = noDeck;
   $('#bulk').hidden = noDeck;
+  $('#add-return').hidden = noDeck;
   if (noDeck) return;
-  fillDeckSelect($('#add-deck'), db.settings.lastDeck);
+  fillDeckSelect($('#add-deck'), deckById(deckId) ? deckId : db.settings.lastDeck);
+  updateAddBack();
   addPickers.forEach(p => p.render());
   setTimeout(() => $('#add-front').focus(), 50);
 }
+
+// "← Japanese": back to the page of the deck chosen in the form
+function updateAddBack() {
+  const d = deckById($('#add-deck').value);
+  $('#add-return').textContent = '← ' + (d ? d.name : t('cardsTitle'));
+}
+$('#add-deck').addEventListener('change', updateAddBack);
+$('#add-return').addEventListener('click', () => go('cards/' + $('#add-deck').value));
 
 function buildCard(deckId, front, back, frontSub = '', backSub = '') {
   const c = { id: uid(), deckId, front, back, created: Date.now(), state: 'new' };
@@ -860,19 +874,41 @@ function statusTag(c) {
   return [whenText(dayIndex(c.due) - dayIndex()), ''];
 }
 
-function renderCards() {
-  const select = $('#cards-deck');
-  const current = select.value;
-  select.innerHTML = `<option value="">${t('allDecks')}</option>` + db.decks.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('');
-  select.value = deckById(current) ? current : '';
+let cardsDeck = null; // the deck open in the Cards tab (null = the deck list)
+
+function renderCards(deckId) {
+  const deck = deckById(deckId);
+  if (deckId && !deck) return go('cards'); // deleted, or an old link
+  if (!deck || deck.id !== cardsDeck) $('#cards-q').value = '';
+  cardsDeck = deck ? deck.id : null;
+  $('#cards-decks').hidden = !!deck;
+  $('#cards-one').hidden = !deck;
+  if (!deck) {
+    $('#cards-deck-list').innerHTML = db.decks.length
+      ? db.decks.map(d => `<li class="deck"><button class="row" data-open-deck="${d.id}">
+          <span class="deck-text"><b>${esc(d.name)}</b><small>${tn('cards', db.cards.filter(c => c.deckId === d.id).length)}</small></span>
+          <span class="chevron" aria-hidden="true">›</span></button></li>`).join('')
+      : `<li class="empty">${t('noDecksList')}</li>`;
+    return;
+  }
+  $('#cards-deck-name').textContent = deck.name;
   listCards();
 }
+$('#cards-deck-list').addEventListener('click', e => {
+  const b = e.target.closest('[data-open-deck]');
+  if (b) go('cards/' + b.dataset.openDeck);
+});
+$('#cards-new-deck').addEventListener('click', () => openDeckDialog(null));
+$('#cards-back').addEventListener('click', () => go('cards'));
+$('#cards-add').addEventListener('click', () => go('add/' + cardsDeck));
+$('#cards-edit-deck').addEventListener('click', () => openDeckDialog(cardsDeck));
 
 function listCards() {
-  const deckId = $('#cards-deck').value;
+  const deckId = cardsDeck;
+  if (!deckId) return;
   const q = $('#cards-q').value.trim().toLowerCase();
   const list = db.cards
-    .filter(c => (!deckId || c.deckId === deckId) && (!q || [c.front, c.back, c.frontSub, c.backSub].join(' ').toLowerCase().includes(q)))
+    .filter(c => c.deckId === deckId && (!q || [c.front, c.back, c.frontSub, c.backSub].join(' ').toLowerCase().includes(q)))
     .sort((a, b) => b.created - a.created);
   const LIMIT = 300;
   $('#cards-info').textContent = list.length > LIMIT ? t('showingRecent', { lim: LIMIT, n: list.length }) : tn('cards', list.length);
@@ -886,9 +922,8 @@ function listCards() {
       ].filter(Boolean).join(' + ');
       return `<li><button class="card-item" data-card="${c.id}"><span class="front-line"><span>${esc(c.front || t('mediaOnly'))}${c.frontSub ? ` <small class="muted">${esc(c.frontSub)}</small>` : ''}</span><span class="tag ${cls}">${tag}</span></span><span class="back-line">${esc(c.back || t('mediaOnly'))}${extras ? ` · <span class="tag">${extras}</span>` : ''}</span></button></li>`;
     }).join('')
-    : `<li class="empty">${db.cards.length ? t('nothingFound') : t('noCardsList')}</li>`;
+    : `<li class="empty">${q ? t('nothingFound') : t('noCardsList')}</li>`;
 }
-$('#cards-deck').addEventListener('change', listCards);
 $('#cards-q').addEventListener('input', listCards);
 
 let editingCard = null;

@@ -117,6 +117,7 @@
 
   <!-- ADD -->
   <section id="v-add" class="view" hidden>
+    <button class="link back-link" id="add-return" type="button"></button>
     <header class="top"><h1 data-i18n="addTitle">Add</h1></header>
     <div class="card empty-card" id="add-no-deck" hidden>
       <p data-i18n="addNeedsDeck">To add cards, create a deck first.</p>
@@ -161,13 +162,22 @@
 
   <!-- CARDS -->
   <section id="v-cards" class="view" hidden>
-    <header class="top"><h1 data-i18n="cardsTitle">Cards</h1></header>
-    <div class="filters">
-      <select id="cards-deck"></select>
-      <input type="search" id="cards-q" data-i18n-placeholder="search" placeholder="Search…">
+    <!-- Level 1: the decks. Level 2 (#cards/<deck>): that deck's cards, with Add right there. -->
+    <div id="cards-decks">
+      <header class="top"><h1 data-i18n="cardsTitle">Cards</h1><button class="link" id="cards-new-deck" data-i18n="newDeckLink">+ New deck</button></header>
+      <ul id="cards-deck-list" class="list"></ul>
     </div>
-    <p class="muted small" id="cards-info"></p>
-    <ul id="card-list" class="list"></ul>
+    <div id="cards-one" hidden>
+      <button class="link back-link" id="cards-back" type="button" data-i18n="backToDecks">← Decks</button>
+      <header class="top"><h1 id="cards-deck-name"></h1>
+        <button class="icon-btn" id="cards-edit-deck" type="button" data-i18n-aria="editDeckTitle" data-i18n-title="editDeckTitle">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        </button></header>
+      <button class="btn primary wide" id="cards-add" type="button" data-i18n="addCards">Add cards</button>
+      <input type="search" id="cards-q" class="cards-search" data-i18n-placeholder="search" placeholder="Search…">
+      <p class="muted small" id="cards-info"></p>
+      <ul id="card-list" class="list"></ul>
+    </div>
   </section>
 
   <!-- SETTINGS -->
@@ -222,7 +232,6 @@
 <nav class="tabbar" id="tabbar">
   <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-i18n="tabHome">Home</span></a>
   <a href="#practice" data-tab="practice"><svg viewBox="0 0 24 24"><path d="M12 5V2L8 6l4 4V7a5 5 0 0 1 4.6 7l1.5 1.5A7 7 0 0 0 12 5zm-4.6 3.5L5.9 7A7 7 0 0 0 12 19v3l4-4-4-4v3a5 5 0 0 1-4.6-7.5z"/></svg><span data-i18n="tabPractice">Practice</span></a>
-  <a href="#add" data-tab="add"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg><span data-i18n="tabAdd">Add</span></a>
   <a href="#cards" data-tab="cards"><svg viewBox="0 0 24 24"><path d="M5 6h14v2H5zm0 5h14v2H5zm0 5h9v2H5z"/></svg><span data-i18n="tabCards">Cards</span></a>
   <a href="#settings" data-tab="settings"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8 3.5l2-1.5-2-3.5-2.4.8a7 7 0 0 0-1.7-1L15.5 4h-4l-.5 2.8a7 7 0 0 0-1.7 1L7 7 5 10.5 7 12l-2 1.5L7 17l2.4-.8a7 7 0 0 0 1.7 1l.4 2.8h4l.5-2.8a7 7 0 0 0 1.7-1l2.3.8 2-3.5z"/></svg><span data-i18n="tabSettings">Settings</span></a>
 </nav>

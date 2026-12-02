@@ -16,7 +16,7 @@ const STRINGS = {
     metaDescription: 'Spaced repetition flashcards with the FSRS-6 algorithm, on a simple screen.',
     chooseLanguage: "What's your language?",
     changeLater: 'You can change it later in Settings.',
-    tabHome: 'Home', tabAdd: 'Add', tabCards: 'Cards', tabSettings: 'Settings',
+    tabHome: 'Home', tabCards: 'Cards', tabSettings: 'Settings',
     saveFailed: "Couldn't save on this device (out of space?).",
 
     // Home
@@ -110,7 +110,8 @@ const STRINGS = {
 
     // Cards
     cardsTitle: 'Cards',
-    allDecks: 'All',
+    backToDecks: '← Decks',
+    noDecksList: 'No decks yet. Create one to start adding cards.',
     search: 'Search…',
     showingRecent: 'Showing the {lim} most recent of {n}. Use search.',
     nothingFound: 'Nothing found.',
@@ -201,7 +202,7 @@ const STRINGS = {
     metaDescription: 'Cartões de revisão espaçada com o algoritmo FSRS-6, numa tela simples.',
     chooseLanguage: 'Qual é o seu idioma?',
     changeLater: 'Você pode mudar depois em Ajustes.',
-    tabHome: 'Início', tabAdd: 'Adicionar', tabCards: 'Cartões', tabSettings: 'Ajustes',
+    tabHome: 'Início', tabCards: 'Cartões', tabSettings: 'Ajustes',
     saveFailed: 'Não consegui salvar neste aparelho (sem espaço?).',
 
     forToday: 'Para hoje',
@@ -291,7 +292,8 @@ const STRINGS = {
     noCards: 'nenhum cartão',
 
     cardsTitle: 'Cartões',
-    allDecks: 'Todos',
+    backToDecks: '← Baralhos',
+    noDecksList: 'Nenhum baralho ainda. Crie um para começar a adicionar cartões.',
     search: 'Buscar…',
     showingRecent: 'Mostrando os {lim} mais recentes de {n}. Use a busca.',
     nothingFound: 'Nada encontrado.',

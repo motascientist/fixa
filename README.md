@@ -25,12 +25,20 @@ Available in **English** and **Portuguese**.
 - **Three buttons**: Forgot, Remembered, Easy. Each shows when the card will return. Forgot brings the card back in
   one minute, in the same session.
 - **Images and audio** on either side of a card: pick a file, paste a screenshot with Ctrl+V, or record on the spot.
-- **Decks**, each with its own daily limit of new cards.
+- **Decks**, each with its own daily limit of new cards. The Cards tab lists them; open one to see, search and edit
+  its cards, and add new ones right there.
 - **Bilingual**: on first run the app asks for your language, in your phone's language; you can switch any time.
 - **Short animations** when flipping, rating and finishing a session — and none for users who turn on "reduce motion".
 - **Undo** the last answer and **edit** a card without leaving the session.
-- **Paste many** cards at once (`front | back`, plus optional small lines, or tab-separated text).
+- **Paste many** cards at once (`front | back`, plus optional small lines, or tab-separated text), or open a text file.
 - **Backup** to a file, media included. Light and dark mode.
+
+## Sample deck
+
+The app starts empty: you write your own cards. To try it with real content, download
+[`examples/hiragana-a-ka-sa-ta-na.txt`](examples/hiragana-a-ka-sa-ta-na.txt) — the hiragana rows a, ka, sa, ta and na
+in both directions (あ → a and a → あ, 50 cards) — then in the app: **Cards → New deck → Add cards → Paste many at
+once → Open file → Add all**.
 
 ## Install on Android
 
@@ -60,7 +68,7 @@ The APK has no internet permission — your cards stay on the phone. The only pe
 | `node tests/kana.test.js` | the romaji → kana converter |
 | `python tests/flow.py` | the whole app in a headless Chrome: language, decks, pasting, studying, undo, media, backup |
 | `python tests/language_and_upgrade.py` | the language picker, live switching, and upgrading data saved by v0.1.0 |
-| `python tests/practice_and_order.py` | one deck per session, shuffled order, free practice leaving the schedule untouched, the reading line and a Cards tab that fits the phone |
+| `python tests/practice_and_order.py` | one deck per session, shuffled order, free practice leaving the schedule untouched, the reading line, a Cards tab that fits the phone, and the sample deck importing as 50 cards |
 | `python tests/animation.py` | the animations, with and without "reduce motion" |
 | `python tests/android_bridge.py` | the web app's side of the Android bridge, simulated |
 

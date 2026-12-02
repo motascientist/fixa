@@ -192,8 +192,12 @@ input[type=range] { padding: 0; accent-color: var(--accent); background: none; b
 
 /* Grid and flex children default to min-width:auto, so one long unbroken line (nowrap) widened the whole
    page on phones and the Cards tab panned sideways. min-width:0 lets the ellipsis do its job. */
-.list > li, .filters > * { min-width: 0; }
-.filters { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+.list > li { min-width: 0; }
+/* Cards tab */
+.back-link { display: inline-block; margin-top: 6px; font-weight: 600; }
+.chevron { flex: none; color: var(--muted); font-size: 1.5rem; line-height: 1; padding-right: 10px; }
+.cards-search { margin: 14px 0 6px; }
+#cards-one .top h1 { overflow-wrap: anywhere; }
 .card-item .front-line span:first-child { min-width: 0; }
 .card-item {
   display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;

@@ -114,7 +114,9 @@ with sync_playwright() as p:
     check("Home numbers unchanged", pg.inner_text("#today-n") == "0")
 
     # 3) Small reading line: romaji with hiragana underneath
-    pg.click("a[data-tab=add]")
+    pg.click("a[data-tab=cards]")
+    pg.click("[data-open-deck] >> text=Japanese")
+    pg.click("#cards-add")
     pg.wait_for_selector("#add-form:not([hidden])")
     pg.select_option("#add-deck", label="Japanese")
     pg.fill("#add-front", "tomodachi")
@@ -157,10 +159,27 @@ with sync_playwright() as p:
     check("editing the small line saves it", pg.inner_text("#front-sub") == "ともだち!")
 
     # 4) Cards tab fits the phone: a long line ends in "…" instead of widening the page (it panned sideways)
-    pg.evaluate("go('cards')")
-    pg.wait_for_selector("#v-cards:not([hidden])")
+    pg.evaluate("go('cards/es')")
+    pg.wait_for_selector("#cards-one:not([hidden])")
     width = pg.evaluate("document.documentElement.scrollWidth")
     check(f"Cards tab is as wide as the phone ({width}px of 390)", width <= 390)
+
+    # 5) The sample deck in examples/ imports through "Open file": 25 hiragana, both directions
+    pg.click("#cards-back")
+    pg.wait_for_selector("#cards-decks:not([hidden])")
+    pg.click("#cards-new-deck")
+    pg.fill("#deck-name", "Hiragana")
+    pg.click("#deck-dialog button[value=ok]")
+    pg.wait_for_selector("#cards-one:not([hidden])")
+    pg.click("#cards-add")
+    pg.wait_for_selector("#add-form:not([hidden])")
+    pg.evaluate("document.querySelector('#bulk').open = true")  # it stays open from the paste test above
+    pg.set_input_files("#bulk-file", str(ROOT / "examples" / "hiragana-a-ka-sa-ta-na.txt"))
+    pg.wait_for_function("document.querySelector('#bulk-text').value.length > 0")
+    pg.click("#bulk-add")
+    pg.wait_for_function("db.cards.filter(c => deckById(c.deckId).name === 'Hiragana').length === 50")
+    pairs = pg.evaluate("db.cards.filter(c => deckById(c.deckId).name === 'Hiragana').map(c => c.front + '=' + c.back)")
+    check(f"sample deck: 50 cards, both directions ({pairs[0]}, {pairs[-1]})", "し=shi" in pairs and "shi=し" in pairs and "つ=tsu" in pairs and "no=の" in pairs)
     browser.close()
 
 srv.shutdown()

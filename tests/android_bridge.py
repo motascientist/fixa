@@ -34,7 +34,7 @@ with sync_playwright() as p:
     pg.click("#start-all")  # Create deck
     pg.fill("#deck-name", "Japanese")
     pg.click("#deck-dialog button[value=ok]")
-    pg.click("a[data-tab=add]")
+    pg.click("#start-all")  # Add cards
     pg.wait_for_selector("#add-form:not([hidden])")
     pg.fill("#add-front", "食べる")
     pg.fill("#add-back", "to eat")
