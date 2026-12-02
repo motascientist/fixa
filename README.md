@@ -58,6 +58,7 @@ The APK has no internet permission — your cards stay on the phone. The only pe
 | Reading line | [`kana.js`](kana.js): a small romaji → hiragana/katakana converter (Hepburn input) |
 | Languages | [`i18n.js`](i18n.js): every interface string in English and Portuguese, with plural forms |
 | Data | Card text in `localStorage`; images and audio in IndexedDB ([`media.js`](media.js)), photos shrunk to 1280 px |
+| Icon | Drawn in VectorCraft (the ArtCraft vector editor) by [`tools/icon.py`](tools/icon.py): three cards turned about one pivot, the gaps cut with Pathfinder › Minus Front. Editable source in [`design/icon.vectorcraft`](design/) |
 | Android | [`android/`](android/): one Activity with a WebView that carries the app inside the APK. **No internet permission**. To build it yourself, see [`android/README.md`](android/README.md) |
 
 ## Tests

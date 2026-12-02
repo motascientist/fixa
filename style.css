@@ -4,9 +4,13 @@
   --ink: #1D2125;
   --muted: #6A6F75;
   --line: #E3DDD1;
-  --accent: #2E5E4E;
+  /* The icon's two greens: forest for text and structure, bright green for the few things that should light up
+     (main buttons, the selected tab, progress). Bright green never carries text on a light ground. */
+  --accent: #0B3D2C;
   --accent-ink: #FFFFFF;
-  --accent-soft: #E3ECE7;
+  --accent-soft: #DCF2E6;
+  --glow: #2BE38A;
+  --glow-ink: #0B3D2C;
   --again: #B5462F;
   --again-soft: #F6E4DF;
   --easy: #2F64A3;
@@ -25,9 +29,11 @@
     --ink: #ECE8E0;
     --muted: #9BA1A7;
     --line: #2F3338;
-    --accent: #79B9A2;
-    --accent-ink: #10201A;
-    --accent-soft: #233630;
+    --accent: #2BE38A;
+    --accent-ink: #062A1D;
+    --accent-soft: #143426;
+    --glow: #2BE38A;
+    --glow-ink: #062A1D;
     --again: #E58A74;
     --again-soft: #3A2622;
     --easy: #8CB2E2;
@@ -64,12 +70,7 @@ hr { border: 0; border-top: 1px dashed var(--line); margin: 20px 0; }
 
 .top { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 16px; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.75rem; }
-.logo-mark { width: 26px; height: 26px; position: relative; }
-.logo-mark::before, .logo-mark::after {
-  content: ""; position: absolute; width: 18px; height: 22px; border-radius: 4px;
-}
-.logo-mark::before { left: 0; top: 4px; border: 2px solid var(--accent); }
-.logo-mark::after { left: 7px; top: 0; background: var(--accent); }
+.logo-mark { display: block; width: 30px; height: 30px; flex: none; } /* the app icon itself (icons/mark.svg) */
 
 .card {
   background: var(--surface);
@@ -93,7 +94,7 @@ hr { border: 0; border-top: 1px dashed var(--line); margin: 20px 0; }
 }
 .btn:active { transform: scale(.98); }
 .btn:disabled { opacity: .45; cursor: default; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary { background: var(--glow); color: var(--glow-ink); }
 .btn.ghost { border-color: var(--line); background: transparent; }
 .btn.danger { background: transparent; color: var(--again); border-color: var(--again-soft); }
 .btn.danger.armed { background: var(--again); color: #fff; }
@@ -130,7 +131,7 @@ hr { border: 0; border-top: 1px dashed var(--line); margin: 20px 0; }
 .pill.new { background: var(--easy-soft); color: var(--easy); }
 .pill.zero { background: transparent; color: var(--muted); font-weight: 500; }
 /* The Start chip on each deck row: the only way to start a session, so it looks like a button. */
-.pill.go { flex: none; background: var(--accent); color: var(--accent-ink); padding: 7px 14px; font-size: .85rem; }
+.pill.go { flex: none; background: var(--glow); color: var(--glow-ink); padding: 7px 14px; font-size: .85rem; }
 .deck .row:active .pill.go { filter: brightness(.92); }
 .deck-text { min-width: 0; }
 .empty { padding: 18px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; }
@@ -144,7 +145,7 @@ hr { border: 0; border-top: 1px dashed var(--line); margin: 20px 0; }
 /* Study */
 .study-top { display: flex; align-items: center; gap: 12px; padding: 4px 0 14px; }
 .bar { flex: 1; height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
-.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.bar i { display: block; height: 100%; width: 0; background: var(--glow); transition: width .25s ease; }
 .flash { min-height: 260px; padding: 22px 22px 26px; }
 .face-wrap { display: flex; align-items: flex-start; gap: 8px; }
 .face { flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -155,7 +156,7 @@ hr { border: 0; border-top: 1px dashed var(--line); margin: 20px 0; }
 .grade .btn { flex-direction: column; gap: 2px; padding: 12px 6px; }
 .grade .btn small { font-weight: 500; font-size: .78rem; opacity: .85; }
 .btn.again { background: var(--again-soft); color: var(--again); }
-.btn.good { background: var(--accent); color: var(--accent-ink); }
+.btn.good { background: var(--glow); color: var(--glow-ink); }
 .btn.easy { background: var(--easy-soft); color: var(--easy); }
 .hint { text-align: center; margin: 0; }
 @media (hover: none) { .hint { display: none; } }
@@ -228,8 +229,9 @@ dialog::backdrop { background: rgba(10, 12, 14, .45); }
   flex: 1; max-width: 130px; display: flex; flex-direction: column; align-items: center; gap: 2px;
   color: var(--muted); text-decoration: none; font-size: .74rem; font-weight: 600; padding: 6px 0; border-radius: 10px;
 }
-.tabbar svg { width: 24px; height: 24px; fill: currentColor; }
+.tabbar svg { width: 24px; height: 24px; fill: currentColor; padding: 3px 16px; border-radius: 999px; box-sizing: content-box; }
 .tabbar a.on { color: var(--accent); }
+.tabbar a.on svg { background: var(--glow); color: var(--glow-ink); } /* the selected tab lights up */
 body.studying .tabbar { display: none; }
 
 #toast {
@@ -297,7 +299,7 @@ body.studying #toast { bottom: calc(env(safe-area-inset-bottom, 0px) + 170px); }
   font-weight: 800; font-size: 1.05rem; padding: 3px 10px; border-radius: 999px;
 }
 .float-label.r1 { color: var(--again); background: var(--again-soft); }
-.float-label.r3 { color: var(--accent-ink); background: var(--accent); }
+.float-label.r3 { color: var(--glow-ink); background: var(--glow); }
 .float-label.r4 { color: var(--easy); background: var(--easy-soft); }
 .done-mark { overflow: visible; }
 .confetti {
@@ -311,7 +313,7 @@ body.studying #toast { bottom: calc(env(safe-area-inset-bottom, 0px) + 170px); }
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
   padding: calc(env(safe-area-inset-top, 0px) + 24px) 24px calc(env(safe-area-inset-bottom, 0px) + 24px); gap: 10px;
 }
-.welcome .big-mark { transform: scale(1.8); margin-bottom: 28px; }
+.welcome .big-mark { width: 72px; height: 72px; margin-bottom: 12px; }
 .welcome-title { font-family: var(--serif); font-size: 2rem; }
 .welcome-options { display: grid; gap: 10px; width: 100%; max-width: 360px; margin-top: 18px; }
 body.welcoming .tabbar, body.welcoming #app { display: none; }
